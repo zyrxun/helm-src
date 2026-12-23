@@ -7,7 +7,7 @@
 /* Hallmark · waive 77 · the FAQ holds answers at a 65ch measure and the final CTA is one statement by design · a quiet close is the point of both sections, not missing mass */
 /* Hallmark · answered F19 · four weights each own a role: 400 body copy, 500 metadata and captions, 600 controls and labels, 700 display headings */
 /* Hallmark · waive 72 · the -7px offset is the demo popover arrow triangle at the top of the menu bar scene · decorative geometry on the mockup, it carries no text and sits inside the bridge frame */
-/* Hallmark · waive 80 · div.lock-wheel-wrap holds the Helm wheel brand mark rendered at display scale with an orbiting rim segment · the gate exists to feature the logo itself, not to illustrate content */
+/* Hallmark · waive 80 · div.lock-wheel-wrap holds the golden Helm wheel brand mark rendered at display scale, spinning · the gate exists to feature the logo itself, not to illustrate content */
 
 /* ============================================================
    Helm Design System — Tokens
@@ -71,8 +71,6 @@
 
   /* Lock gate — palette from the SVGPathOffsetLoop reference */
   --gate-bg: #0b0c0d;
-  --gate-track: rgba(255, 255, 255, 0.12);
-  --gate-seg: #ffffff;
   --gate-fg: #eeede8;
   --gate-border: rgba(255, 255, 255, 0.16);
 

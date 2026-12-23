@@ -144,38 +144,9 @@ function Hero({ headline, sub, demoStage }) {
 /* ============================================================
    Wheel + Press F — lock screen draft.
    Palette and layout from the SVGPathOffsetLoop reference:
-   near-black field, dim track, bright orbiting arc, row layout
-   with the control on the right at >=600px.
+   near-black field, row layout with the control on the right
+   at >=600px. The wheel is the golden brand mark, spinning.
    ============================================================ */
-function LockWheel() {
-  return (
-    <svg viewBox="0 0 100 100" width={300} height={300} className="lock-wheel" aria-hidden="true">
-      <g className="lock-wheel-spin">
-        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--gate-track)" strokeWidth="3.8" />
-        <circle cx="50" cy="8"  r="6.5" fill="var(--gate-track)" />
-        <circle cx="50" cy="92" r="6.5" fill="var(--gate-track)" />
-        <circle cx="8"  cy="50" r="6.5" fill="var(--gate-track)" />
-        <circle cx="92" cy="50" r="6.5" fill="var(--gate-track)" />
-        <circle cx="22.3" cy="22.3" r="5.5" fill="var(--gate-track)" />
-        <circle cx="77.7" cy="22.3" r="5.5" fill="var(--gate-track)" />
-        <circle cx="22.3" cy="77.7" r="5.5" fill="var(--gate-track)" />
-        <circle cx="77.7" cy="77.7" r="5.5" fill="var(--gate-track)" />
-        <line x1="50" y1="8"  x2="50" y2="92" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
-        <line x1="8"  y1="50" x2="92" y2="50" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
-        <line x1="22.3" y1="22.3" x2="77.7" y2="77.7" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
-        <line x1="77.7" y1="22.3" x2="22.3" y2="77.7" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
-        <circle cx="50" cy="50" r="9"   fill="var(--helm-abyss)" stroke="var(--gate-track)" strokeWidth="3.2" />
-        <circle cx="50" cy="50" r="3.5" fill="var(--gate-track)" />
-      </g>
-      <circle
-        cx="50" cy="50" r="38" fill="none"
-        stroke="var(--gate-seg)" strokeWidth="5" strokeLinecap="round"
-        pathLength="100" strokeDasharray="25 75" className="lock-wheel-arc"
-      />
-    </svg>
-  );
-}
-
 function LockGate() {
   const [opening, setOpening] = useState(false);
   const [gone, setGone] = useState(false);
@@ -203,7 +174,7 @@ function LockGate() {
     <div className={`lock-gate ${opening ? "is-open" : ""}`}>
       <div className="lock-gate-inner">
         <div className="lock-wheel-wrap">
-          <LockWheel />
+          <HelmWheel size={300} spin="slow" />
         </div>
         <button className="press-f" onClick={pressF}>
           Press F

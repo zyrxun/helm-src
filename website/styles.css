@@ -538,16 +538,6 @@ body.is-locked { overflow: hidden; }
   .lock-gate-inner { flex-direction: row; gap: 72px; }
 }
 .lock-wheel-wrap { display: flex; }
-.lock-wheel { display: block; width: min(300px, 100%); height: auto; overflow: visible; }
-.lock-wheel-spin {
-  animation: helm-spin 16s linear infinite;
-  transform-origin: 50px 50px;
-}
-.lock-wheel-arc { animation: lock-orbit 3s linear infinite; }
-@keyframes lock-orbit {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -100; }
-}
 .press-f {
   font-family: var(--font-mono);
   font-weight: 600;
@@ -565,7 +555,7 @@ body.is-locked { overflow: hidden; }
   50% { opacity: 0.2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lock-wheel-spin, .lock-wheel-arc, .press-f { animation: none; opacity: 1; }
+  .press-f { animation: none; opacity: 1; }
 }
 
 /* ============================================================
