@@ -132,9 +132,9 @@ function Hero({ headline, sub, demoStage }) {
         </div>
         <div className="hero-spec">
           <span>macOS 13+</span>
-          <span>Apple Silicon &amp; Intel</span>
+          <span>Universal binary</span>
           <span>{APP_SIZE}</span>
-          <span>Free for 2 workflows</span>
+          <span>Two workflows free</span>
         </div>
       </div>
       <HeroDemo forceStage={demoStage} />
@@ -143,11 +143,39 @@ function Hero({ headline, sub, demoStage }) {
 }
 /* ============================================================
    Wheel + Press F — lock screen draft.
-   A fixed gate covering the site: spinning Helm wheel, button
-   pulsing in and out. Pressing F (or clicking) fades the gate
-   and opens the site. Also dispatches helm:f-pressed; the
-   action itself is defined later.
+   Palette and layout from the SVGPathOffsetLoop reference:
+   near-black field, dim track, bright orbiting arc, row layout
+   with the control on the right at >=600px.
    ============================================================ */
+function LockWheel() {
+  return (
+    <svg viewBox="0 0 100 100" width={300} height={300} className="lock-wheel" aria-hidden="true">
+      <g className="lock-wheel-spin">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--gate-track)" strokeWidth="3.8" />
+        <circle cx="50" cy="8"  r="6.5" fill="var(--gate-track)" />
+        <circle cx="50" cy="92" r="6.5" fill="var(--gate-track)" />
+        <circle cx="8"  cy="50" r="6.5" fill="var(--gate-track)" />
+        <circle cx="92" cy="50" r="6.5" fill="var(--gate-track)" />
+        <circle cx="22.3" cy="22.3" r="5.5" fill="var(--gate-track)" />
+        <circle cx="77.7" cy="22.3" r="5.5" fill="var(--gate-track)" />
+        <circle cx="22.3" cy="77.7" r="5.5" fill="var(--gate-track)" />
+        <circle cx="77.7" cy="77.7" r="5.5" fill="var(--gate-track)" />
+        <line x1="50" y1="8"  x2="50" y2="92" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="8"  y1="50" x2="92" y2="50" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="22.3" y1="22.3" x2="77.7" y2="77.7" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="77.7" y1="22.3" x2="22.3" y2="77.7" stroke="var(--gate-track)" strokeWidth="3.2" strokeLinecap="round" />
+        <circle cx="50" cy="50" r="9"   fill="var(--helm-abyss)" stroke="var(--gate-track)" strokeWidth="3.2" />
+        <circle cx="50" cy="50" r="3.5" fill="var(--gate-track)" />
+      </g>
+      <circle
+        cx="50" cy="50" r="38" fill="none"
+        stroke="var(--gate-seg)" strokeWidth="5" strokeLinecap="round"
+        pathLength="100" strokeDasharray="25 75" className="lock-wheel-arc"
+      />
+    </svg>
+  );
+}
+
 function LockGate() {
   const [opening, setOpening] = useState(false);
   const [gone, setGone] = useState(false);
@@ -174,8 +202,8 @@ function LockGate() {
   return (
     <div className={`lock-gate ${opening ? "is-open" : ""}`}>
       <div className="lock-gate-inner">
-        <div className="wheel-f-wheel">
-          <HelmWheel size={280} spin="slow" />
+        <div className="lock-wheel-wrap">
+          <LockWheel />
         </div>
         <button className="press-f" onClick={pressF}>
           Press F

@@ -9,7 +9,6 @@
 
 html, body { margin: 0; padding: 0; }
 html { background-color: var(--bg); overflow-x: clip; }
-body.is-locked { overflow: hidden; }
 body {
   background-color: var(--bg);
   color: var(--fg);
@@ -515,20 +514,16 @@ button { font-family: inherit; cursor: pointer; }
 /* ============================================================
    Wheel + Press F — lock screen draft
    ============================================================ */
+body.is-locked { overflow: hidden; }
 .lock-gate {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: var(--helm-abyss);
-  background-image:
-    linear-gradient(to right, var(--helm-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--helm-grid) 1px, transparent 1px);
-  background-size: 34px 34px, 34px 34px;
-  -webkit-mask-image: none;
-          mask-image: none;
+  background-color: var(--gate-bg);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 56px 32px 32px;
   transition: opacity 700ms cubic-bezier(.4, 0, .2, 1);
 }
 .lock-gate.is-open { opacity: 0; pointer-events: none; }
@@ -536,17 +531,31 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 48px;
 }
-.wheel-f-wheel { display: flex; justify-content: center; }
+@media (min-width: 600px) {
+  .lock-gate-inner { flex-direction: row; gap: 72px; }
+}
+.lock-wheel-wrap { display: flex; }
+.lock-wheel { display: block; width: min(300px, 100%); height: auto; overflow: visible; }
+.lock-wheel-spin {
+  animation: helm-spin 16s linear infinite;
+  transform-origin: 50px 50px;
+}
+.lock-wheel-arc { animation: lock-orbit 3s linear infinite; }
+@keyframes lock-orbit {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
 .press-f {
-  font-family: var(--font-ui);
+  font-family: var(--font-mono);
   font-weight: 600;
   font-size: 14px;
-  color: var(--helm-chalk);
+  color: var(--gate-fg);
   background: transparent;
-  border: 0.5px solid var(--border-ghost);
-  border-radius: var(--r-button);
+  border: 0.5px solid var(--gate-border);
+  border-radius: 0;
   padding: 16px 24px;
   cursor: pointer;
   animation: press-f-pulse 2.4s ease-in-out infinite;
@@ -556,7 +565,7 @@ button { font-family: inherit; cursor: pointer; }
   50% { opacity: 0.2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .press-f { animation: none; opacity: 1; }
+  .lock-wheel-spin, .lock-wheel-arc, .press-f { animation: none; opacity: 1; }
 }
 
 /* ============================================================
