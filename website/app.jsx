@@ -20,13 +20,13 @@ function App() {
 
   return (
     <div className={`page ${t.showGrid ? "with-grid" : ""}`}>
+      <LockGate />
       <Nav />
       <Hero
         headline={t.headline}
         sub={t.subhead}
         demoStage={t.demoState}
       />
-      <WheelFSection />
       <Anatomy />
       <Workflows />
       <Features />

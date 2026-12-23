@@ -9,6 +9,7 @@
 
 html, body { margin: 0; padding: 0; }
 html { background-color: var(--bg); overflow-x: clip; }
+body.is-locked { overflow: hidden; }
 body {
   background-color: var(--bg);
   color: var(--fg);
@@ -512,16 +513,30 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ============================================================
-   Wheel + Press F — draft band
+   Wheel + Press F — lock screen draft
    ============================================================ */
-.wheel-f-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 64px;
+.lock-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--helm-abyss);
+  background-image:
+    linear-gradient(to right, var(--helm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--helm-grid) 1px, transparent 1px);
+  background-size: 34px 34px, 34px 34px;
+  -webkit-mask-image: none;
+          mask-image: none;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  transition: opacity 700ms cubic-bezier(.4, 0, .2, 1);
 }
-@media (max-width: 720px) {
-  .wheel-f-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; justify-items: center; text-align: center; }
+.lock-gate.is-open { opacity: 0; pointer-events: none; }
+.lock-gate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
 }
 .wheel-f-wheel { display: flex; justify-content: center; }
 .press-f {
@@ -535,11 +550,6 @@ button { font-family: inherit; cursor: pointer; }
   padding: 16px 24px;
   cursor: pointer;
   animation: press-f-pulse 2.4s ease-in-out infinite;
-}
-.press-f.is-flash {
-  border-color: var(--helm-gold);
-  color: var(--helm-gold);
-  animation: none;
 }
 @keyframes press-f-pulse {
   0%, 100% { opacity: 1; }

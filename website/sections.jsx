@@ -142,19 +142,21 @@ function Hero({ headline, sub, demoStage }) {
 
 }
 /* ============================================================
-   Wheel + Press F — draft band.
-   Big wheel spins (brand: 16s linear). Right side: a button
-   pulsing in and out. Pressing F (or clicking) dispatches
-   helm:f-pressed; the action itself is defined later.
+   Wheel + Press F — lock screen draft.
+   A fixed gate covering the site: spinning Helm wheel, button
+   pulsing in and out. Pressing F (or clicking) fades the gate
+   and opens the site. Also dispatches helm:f-pressed; the
+   action itself is defined later.
    ============================================================ */
-function WheelFSection() {
-  const [flash, setFlash] = useState(false);
+function LockGate() {
+  const [opening, setOpening] = useState(false);
+  const [gone, setGone] = useState(false);
   const timer = useRef(null);
   const pressF = () => {
-    setFlash(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setFlash(false), 900);
+    if (opening) return;
+    setOpening(true);
     window.dispatchEvent(new CustomEvent("helm:f-pressed"));
+    timer.current = setTimeout(() => setGone(true), 750);
   };
   useEffect(() => {
     const onKey = (e) => {
@@ -163,24 +165,23 @@ function WheelFSection() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+  useEffect(() => {
+    document.body.classList.toggle("is-locked", !gone);
+    return () => document.body.classList.remove("is-locked");
+  }, [gone]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  if (gone) return null;
   return (
-    <section className="container section wheel-f" id="wheel-f">
-      <Reveal>
-        <div className="wheel-f-inner">
-          <div className="wheel-f-wheel">
-            <HelmWheel size={280} spin="slow" />
-          </div>
-          <div className="wheel-f-side">
-            <button
-              className={`press-f ${flash ? "is-flash" : ""}`}
-              onClick={pressF}
-            >
-              {flash ? "F received" : "Press F"}
-            </button>
-          </div>
+    <div className={`lock-gate ${opening ? "is-open" : ""}`}>
+      <div className="lock-gate-inner">
+        <div className="wheel-f-wheel">
+          <HelmWheel size={280} spin="slow" />
         </div>
-      </Reveal>
-    </section>);
+        <button className="press-f" onClick={pressF}>
+          Press F
+        </button>
+      </div>
+    </div>);
 
 }
 
@@ -456,4 +457,4 @@ function Footer() {
 
 }
 
-Object.assign(window, { Nav, Hero, WheelFSection, Anatomy, Workflows, Features, FAQ, FinalCTA, Footer, Reveal });
+Object.assign(window, { Nav, Hero, LockGate, Anatomy, Workflows, Features, FAQ, FinalCTA, Footer, Reveal });
