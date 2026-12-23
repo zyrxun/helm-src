@@ -70,7 +70,7 @@ function Glyph({ name, size = 20 }) {
   switch (name) {
     case "download":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M12 4v11" />
           <path d="M7 11l5 5 5-5" />
           <path d="M5 20h14" />
@@ -78,14 +78,14 @@ function Glyph({ name, size = 20 }) {
       );
     case "arrow-right":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M5 12h14" />
           <path d="M13 6l6 6-6 6" />
         </svg>
       );
     case "menubar":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="3" y="4" width="18" height="4" rx="1" />
           <path d="M7 6h.01M11 6h.01" />
           <rect x="3" y="11" width="18" height="9" rx="2" />
@@ -93,7 +93,7 @@ function Glyph({ name, size = 20 }) {
       );
     case "stack":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M12 3l9 5-9 5-9-5 9-5z" />
           <path d="M3 13l9 5 9-5" />
           <path d="M3 18l9 5 9-5" />
@@ -101,14 +101,14 @@ function Glyph({ name, size = 20 }) {
       );
     case "lock":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="5" y="11" width="14" height="9" rx="2" />
           <path d="M8 11V8a4 4 0 018 0v3" />
         </svg>
       );
     case "wheel":
       return (
-        <svg {...common} viewBox="0 0 100 100">
+        <svg {...common} aria-hidden="true" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="38" />
           <circle cx="50" cy="50" r="9" />
           <line x1="50" y1="12" x2="50" y2="88" />
@@ -119,13 +119,13 @@ function Glyph({ name, size = 20 }) {
       );
     case "bolt":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z" />
         </svg>
       );
     case "sliders":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M4 6h11" />
           <circle cx="18" cy="6" r="2" />
           <path d="M4 12h6" />
@@ -137,7 +137,7 @@ function Glyph({ name, size = 20 }) {
       );
     case "terminal":
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <path d="M7 9l3 3-3 3" />
           <path d="M13 15h4" />

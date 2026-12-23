@@ -32,3 +32,4 @@ scripts/chrome-profile-probe/bin/
 
 # Apple Developer signing cert request
 *.certSigningRequest
+.hallmark/

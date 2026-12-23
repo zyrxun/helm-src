@@ -2,7 +2,7 @@
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "headline": "Take the wheel.",
-  "subhead": "One click. Your entire stack is running. Helm is the menu bar instrument for people who don't slow down for their tools.",
+  "subhead": "One click. Your entire stack is running. The menu bar instrument for people who don't slow down.",
   "demoState": "auto",
   "showGrid": true,
   "wheelSpeed": "calm"

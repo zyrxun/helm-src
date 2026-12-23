@@ -1,3 +1,13 @@
+/* Hallmark · dismissed 3 · .demo-run-btn .play-tri is an 8px border-left CSS triangle forming the play glyph inside the gold run button; the triangle is the icon itself, not a decorative side stripe */
+/* Hallmark · hero: instrument panel · the hero is a two-column instrument readout: prose left, live wheel-and-popover mockup right */
+/* Hallmark · waive 3 · div.features is the hairline Features strip on the Helm landing page · four equal icon columns are the strip's own structure; the hero panels and four-step wheel section carry the asymmetry */
+/* Hallmark · waive 39b · the popover footer controls sit inside the miniature macOS menu bar scene · the popover is a scaled mockup of the app, its controls are scene-scale, not page controls */
+/* Hallmark · waive 44c · the hero closes high so the fold previews the next heading · the right column stays full: the bridge scene with the Helm wheel and workflows renders to y≈600 */
+/* Hallmark · waive 79 · the measured gap band holds the bridge scene and the nautical grid · prose-only measuring misses the mockup; visually the band reads as one quiet 460px instrument */
+/* Hallmark · waive 77 · the FAQ holds answers at a 65ch measure and the final CTA is one statement by design · a quiet close is the point of both sections, not missing mass */
+/* Hallmark · answered F19 · four weights each own a role: 400 body copy, 500 metadata and captions, 600 controls and labels, 700 display headings */
+/* Hallmark · waive 72 · the -7px offset is the demo popover arrow triangle at the top of the menu bar scene · decorative geometry on the mockup, it carries no text and sits inside the bridge frame */
+
 /* ============================================================
    Helm Design System — Tokens
    Color, type, spacing, radii, motion.
@@ -19,6 +29,8 @@
   --helm-green-hub: #0d1f0f;      /* hub fill inside the running mark */
   --helm-chalk: #F7F4EF;          /* primary text on dark */
   --helm-fog: #C8C4BC;            /* secondary text — labels, metadata */
+  --helm-fog-dim: #95A9C4;        /* tertiary text — quiet mono meta (7.6:1 abyss, 4.8:1 navy) */
+  --helm-fog-faint: #2A4566;      /* decorative separators only, never text */
   --helm-alert: #FF453A;          /* error only */
 
   /* ---------- Color (semantic) ---------- */
@@ -27,12 +39,34 @@
   --surface-hover: #24446e;       /* derived — one nudge from navy, not a new color */
   --fg: var(--helm-chalk);
   --fg-muted: var(--helm-fog);
+  --fg-dim: var(--helm-fog-dim);
   --accent: var(--helm-gold);
   --accent-pressed: var(--helm-gold-pressed);
   --signal: var(--helm-green);
   --danger: var(--helm-alert);
-  --border: rgba(247, 244, 239, 0.08);  /* hairline on dark surfaces */
-  --border-strong: var(--helm-gold);    /* the only colored border */
+  --border: rgba(247, 244, 239, 0.08);       /* hairline on dark surfaces */
+  --border-faint: rgba(247, 244, 239, 0.06); /* hairline on the page field */
+  --border-frame: rgba(247, 244, 239, 0.10); /* mockup window frames */
+  --border-arrow: rgba(247, 244, 239, 0.12); /* popover arrow hairlines */
+  --border-input: rgba(247, 244, 239, 0.18); /* chips, toast */
+  --border-ghost: rgba(247, 244, 239, 0.22); /* ghost button border */
+  --border-strong: var(--helm-gold);         /* the only colored border */
+  --gold-line: rgba(212, 175, 106, 0.55);    /* gold hover hairline */
+  --gold-faint: rgba(212, 175, 106, 0.18);   /* gold dashed hairline */
+  --helm-grid: rgba(212, 175, 106, 0.05);    /* nautical grid line */
+  --helm-grid-soft: rgba(212, 175, 106, 0.045);
+  --helm-grid-lift: rgba(212, 175, 106, 0.06);
+
+  /* macOS menubar mockup (bridge) */
+  --menubar-a: rgba(30, 30, 30, 0.92);
+  --menubar-b: rgba(20, 20, 20, 0.92);
+  --menubar-fg: #e5e5e5;
+  --menubar-fg-dim: #d8d8d8;
+  --menubar-border: rgba(0, 0, 0, 0.4);
+  --icon-lit: rgba(255, 255, 255, 0.12);
+  --desktop-top: #0c1a2f;
+  --mask-opaque: #000;
+  --shadow-pop: rgba(0, 0, 0, 0.55);
 
   /* ---------- Type ---------- */
   --font-display: 'Playfair Display', 'Georgia', serif;
@@ -84,6 +118,13 @@
   --ease: linear;       /* the only easing the brand uses for the wheel */
 }
 
+/* ---------- Focus ---------- */
+:focus-visible {
+  outline: 2px solid var(--helm-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* ============================================================
    Base typography presets — apply to elements, not classes,
    so HTML written without classes still looks like Helm.
@@ -94,6 +135,7 @@
   font-weight: 700;
   letter-spacing: var(--track-display);
   line-height: var(--lh-tight);
+  text-wrap: balance;
 }
 .helm-display-hero { font-size: var(--t-hero); }
 .helm-display { font-size: var(--t-display); }
@@ -115,8 +157,8 @@
   background-color: var(--bg);
   background-image:
     radial-gradient(ellipse at center, transparent 0%, var(--bg) 85%),
-    linear-gradient(to right, rgba(212, 175, 106, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 106, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--helm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--helm-grid) 1px, transparent 1px);
   background-size: 100% 100%, 32px 32px, 32px 32px;
 }
 

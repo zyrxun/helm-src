@@ -18,9 +18,9 @@
  */
 
 const DEMO_WORKFLOWS = [
-  { id: "mornings",  name: "Mornings",  summary: "Mail · Calendar · Notion · Slack",         hotkey: "⌃⌥1" },
-  { id: "deepwork",  name: "Deep work", summary: "VS Code · Linear · Spotify · Do Not Disturb", hotkey: "⌃⌥2" },
-  { id: "oncall",    name: "On-call",   summary: "Datadog · PagerDuty · Terminal · Zoom",     hotkey: "⌃⌥3" },
+  { id: "mornings",  name: "Mornings",  summary: "Mail · Calendar · Notion",         hotkey: "⌃⌥1" },
+  { id: "deepwork",  name: "Deep work", summary: "VS Code · Linear · Spotify", hotkey: "⌃⌥2" },
+  { id: "oncall",    name: "On-call",   summary: "Datadog · PagerDuty · Zoom",     hotkey: "⌃⌥3" },
 ];
 
 const STAGE_SEQUENCE = [
@@ -97,7 +97,7 @@ function HeroDemo({ forceStage = "auto" }) {
           {/* Animated cursor */}
           <div
             className={`demo-cursor ${cursorPos.visible ? "is-visible" : ""} ${cursorPos.clicking ? "is-clicking" : ""}`}
-            style={{ top: cursorPos.top, left: cursorPos.left }}
+            style={{ transform: `translate(${cursorPos.left - 2}px, ${cursorPos.top - 2}px)` }}
           >
             <Glyph name="cursor" size={16} />
           </div>

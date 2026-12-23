@@ -91,7 +91,7 @@ function Nav() {
         <a className="nav-link" href="#faq">FAQ</a>
       </div>
       <div className="nav-right">
-        <span className="nav-version">{APP_VERSION} · macOS</span>
+        <span className="nav-version">{APP_VERSION} for macOS</span>
         <a className="btn btn-primary" href={downloadHref("nav")}>
           <Glyph name="download" size={14} />
           Download for Mac
@@ -116,7 +116,6 @@ function Hero({ headline, sub, demoStage }) {
   return (
     <section className="container hero">
       <div className="hero-left" style={{ textAlign: "left" }}>
-        <div className="eyebrow">macOS menu bar orchestrator</div>
         <h1 className="hero-h1">
           {parts[0]}<span className="accent">{parts[1]}</span>
         </h1>
@@ -142,15 +141,14 @@ function Hero({ headline, sub, demoStage }) {
     </section>);
 
 }
-
 /* ============================================================
    Anatomy — How it works (3 numbered steps)
    ============================================================ */
 const HOW_IT_WORKS_STEPS = [
-  { id: "01", title: "Configure once",   body: "Define a workflow. Apps, tabs, files, focus mode. Plain JSON." },
-  { id: "02", title: "Click the wheel",  body: "Helm sits in your menu bar. One click reveals your workflows." },
-  { id: "03", title: "Your stack opens", body: "Apps launch. Tabs load. Files open. State preserved." },
-  { id: "04", title: "Take the wheel",   body: "Switch contexts in seconds. No Dock dance. No tab graveyard." },
+  { id: "01", title: "Configure once",   body: "Define a workflow: apps, tabs, files." },
+  { id: "02", title: "Click the wheel",  body: "One click, right from the menu bar." },
+  { id: "03", title: "Your stack opens", body: "Apps launch. Tabs load. State preserved." },
+  { id: "04", title: "Take the wheel",   body: "Switch contexts in seconds." },
 ];
 
 function Anatomy() {
@@ -158,70 +156,19 @@ function Anatomy() {
     <section className="container section" id="anatomy">
       <Reveal>
         <div className="section-head">
-          <div className="section-label" style={{ marginBottom: 12 }}>
-            How it works
-          </div>
           <h2 className="section-title">
             Four steps. One <span style={{ color: "var(--helm-gold)" }}>click.</span>
           </h2>
         </div>
       </Reveal>
 
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(4, 1fr)",
-        gap: 20,
-      }}>
+      <div className="steps">
         {HOW_IT_WORKS_STEPS.map((step, i) => (
           <Reveal key={step.id} delay={i * 100}>
-            <div style={{
-              background: "var(--helm-navy)",
-              border: "0.5px solid rgba(247,244,239,0.06)",
-              borderRadius: "var(--r-card)",
-              padding: "20px 20px 22px",
-              display: "flex",
-              flexDirection: "column",
-              boxSizing: "border-box",
-              height: "100%",
-            }}>
-              <div style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 28,
-                fontWeight: 500,
-                color: "var(--helm-gold)",
-                letterSpacing: "0.04em",
-                lineHeight: 1,
-              }}>
-                {step.id}
-              </div>
-              <div style={{
-                width: 28,
-                height: "0.5px",
-                background: "rgba(247,244,239,0.06)",
-                marginTop: 12,
-                marginBottom: 12,
-              }} />
-              <h3 style={{
-                fontFamily: "var(--font-ui)",
-                fontSize: 14,
-                fontWeight: 600,
-                color: "var(--helm-chalk)",
-                letterSpacing: "-0.01em",
-                lineHeight: 1.2,
-                margin: "0 0 8px",
-              }}>
-                {step.title}
-              </h3>
-              <p style={{
-                fontFamily: "var(--font-ui)",
-                fontSize: 13,
-                fontWeight: 400,
-                color: "var(--helm-fog)",
-                lineHeight: 1.65,
-                margin: 0,
-              }}>
-                {step.body}
-              </p>
+            <div className="step">
+              <div className="step-num">{step.id}</div>
+              <h3 className="step-title">{step.title}</h3>
+              <p className="step-body">{step.body}</p>
             </div>
           </Reveal>
         ))}
@@ -237,37 +184,34 @@ const WORKFLOW_EXAMPLES = [
 {
   name: "Mornings",
   hotkey: "⌃⌥1",
-  summary: "Inbox triage, calendar review, and a clean slate for the day's first deep block.",
+  summary: "Inbox, calendar, a clean slate.",
   items: [
   { label: "Mail", kind: "App" },
-  { label: "Calendar — Today", kind: "App" },
+  { label: "Calendar · Today", kind: "App" },
   { label: "Notion · Daily note", kind: "Tab" },
-  { label: "Slack — DMs", kind: "App" },
-  { label: "linear.app/inbox", kind: "Tab" }]
+  { label: "Slack · DMs", kind: "App" }]
 
 },
 {
   name: "Deep work",
   hotkey: "⌃⌥2",
-  summary: "Editor, project tracker, and music. Slack quiet, notifications off, two hours.",
+  summary: "Editor, tracker, music. Notifications off.",
   items: [
   { label: "VS Code · /repo/api", kind: "App" },
-  { label: "Linear — Current cycle", kind: "Tab" },
+  { label: "Linear · Current cycle", kind: "Tab" },
   { label: "Spotify · Focus playlist", kind: "App" },
-  { label: "Do Not Disturb", kind: "Mode" },
-  { label: "Terminal · dev server", kind: "App" }]
+  { label: "Do Not Disturb", kind: "Mode" }]
 
 },
 {
   name: "On-call",
   hotkey: "⌃⌥3",
-  summary: "Open every dashboard and tool you'd reach for during an incident, in 1.2 seconds.",
+  summary: "Every incident dashboard in 1.2 seconds.",
   items: [
-  { label: "Datadog — Production", kind: "Tab" },
-  { label: "PagerDuty — Active", kind: "Tab" },
+  { label: "Datadog · Production", kind: "Tab" },
+  { label: "PagerDuty · Active", kind: "Tab" },
   { label: "Terminal · prod-shell", kind: "App" },
-  { label: "Slack — #incident", kind: "App" },
-  { label: "Zoom — Bridge", kind: "App" }]
+  { label: "Zoom · Bridge", kind: "App" }]
 
 }];
 
@@ -279,7 +223,7 @@ function Workflows() {
         <div className="section-head">
           <div />
           <h2 className="section-title">
-            A named stack for every mode you work in.
+            A stack for every mode.
           </h2>
         </div>
       </Reveal>
@@ -301,7 +245,6 @@ function Workflows() {
               <div className="workflow-item" key={it.label}>
                     <span className="bullet" />
                     <span>{it.label}</span>
-                    <span className="kind">{it.kind}</span>
                   </div>
               )}
               </div>
@@ -320,22 +263,22 @@ const FEATURES = [
 {
   icon: "menubar",
   title: "Menu bar native",
-  body: "No Dock icon. No splash. Helm lives where power users already look — one click from the wheel."
+  body: "No Dock. No splash. One click from the menu bar."
 },
 {
   icon: "bolt",
   title: "JXA automation",
-  body: "Talks directly to macOS via JavaScript for Automation. Not URL schemes. Not shortcuts hacks."
+  body: "Talks to macOS through JavaScript for Automation. No URL schemes."
 },
 {
   icon: "lock",
   title: "Local config",
-  body: "Workflows live in ~/Library/Application Support/Helm. Your data never leaves your machine."
+  body: "Your workflows never leave your machine."
 },
 {
   icon: "sliders",
   title: "Everything is editable",
-  body: "Add, rename, reorder, and delete workflows from the popover. No preferences window to dig through."
+  body: "Edit workflows right in the popover."
 }];
 
 
@@ -345,7 +288,7 @@ function Features() {
       <Reveal>
         <div className="section-head">
           <div />
-          <h2 className="section-title">A precision instrument, not a productivity app.</h2>
+          <h2 className="section-title">A precision instrument.</h2>
         </div>
       </Reveal>
       <div className="features">
@@ -369,7 +312,7 @@ function Features() {
 const FAQS = [
 {
   q: "Does Helm need accessibility permissions?",
-  a: "Yes. Helm uses JavaScript for Automation to talk directly to macOS — that requires the Automation permission for each app you orchestrate. You grant it once, per app, on first launch."
+  a: "Yes. Helm talks to macOS through JavaScript for Automation, which needs the Automation permission per app. You grant it once, on first launch."
 },
 {
   q: "Where are my workflows stored?",
@@ -381,7 +324,7 @@ const FAQS = [
 },
 {
   q: "Can I trigger workflows without opening the popover?",
-  a: "Yes. Every workflow can be assigned a global hotkey. Press the keys from anywhere — Helm runs the stack without ever showing UI."
+  a: "Yes. Every workflow can be assigned a global hotkey. Press the keys from anywhere, and Helm runs the stack without ever showing UI."
 },
 {
   q: "Apple Silicon or Intel?",
@@ -389,7 +332,7 @@ const FAQS = [
 },
 {
   q: "What if an app isn't installed?",
-  a: "Helm names what failed and continues with the rest of the stack. 'Couldn't open Slack. Slack is not installed.' — no celebration, no apology, just the fact."
+  a: "Helm names what failed and continues with the rest of the stack. 'Couldn't open Slack. Slack is not installed.' No celebration, no apology, just the fact."
 }];
 
 
@@ -417,8 +360,8 @@ function FAQ() {
       </Reveal>
       <Reveal delay={80}>
         <div className="faq">
-          {FAQS.map((f, i) =>
-          <FAQItem key={f.q} q={f.q} a={f.a} defaultOpen={i === 0} />
+          {FAQS.map((f) =>
+          <FAQItem key={f.q} q={f.q} a={f.a} />
           )}
         </div>
       </Reveal>
@@ -434,15 +377,15 @@ function FinalCTA() {
     <section className="container final-cta" id="download">
       <Reveal>
         <h2>
-          Take the <span className="accent">wheel.</span>
+          Take the wheel.
         </h2>
         <p>One click. Your entire stack is running.</p>
         <a className="btn btn-primary btn-lg" href={downloadHref("cta")}>
           <Glyph name="download" size={16} />
           Download for macOS
         </a>
-        <div style={{ marginTop: 28, fontFamily: "var(--font-mono)", fontSize: 11, color: "#5a7290", letterSpacing: "0.04em" }}>
-          {APP_VERSION} · {APP_SIZE} · macOS 13+ · Free for 2 workflows · $9 unlocks all
+        <div className="cta-spec">
+          {APP_VERSION}, {APP_SIZE}, macOS 13+. Two workflows free, everything for a one-time $9.
         </div>
       </Reveal>
     </section>);
@@ -459,8 +402,8 @@ function Footer() {
         <span>© 2026 Helm</span>
         <span>{APP_VERSION}</span>
         <span>Built for macOS</span>
-        <a href="/privacy.html" style={{ color: "#5a7290", textDecoration: "none", fontSize: 11 }}>Privacy</a>
-        <a href="/terms.html" style={{ color: "#5a7290", textDecoration: "none", fontSize: 11 }}>Terms</a>
+        <a className="footer-link" href="/privacy.html">Privacy</a>
+        <a className="footer-link" href="/terms.html">Terms</a>
       </div>
       <div className="footer-right">
         <HelmWheel size={18} spin="slow" />
