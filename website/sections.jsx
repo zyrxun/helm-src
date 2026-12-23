@@ -142,6 +142,49 @@ function Hero({ headline, sub, demoStage }) {
 
 }
 /* ============================================================
+   Wheel + Press F — draft band.
+   Big wheel spins (brand: 16s linear). Right side: a button
+   pulsing in and out. Pressing F (or clicking) dispatches
+   helm:f-pressed; the action itself is defined later.
+   ============================================================ */
+function WheelFSection() {
+  const [flash, setFlash] = useState(false);
+  const timer = useRef(null);
+  const pressF = () => {
+    setFlash(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setFlash(false), 900);
+    window.dispatchEvent(new CustomEvent("helm:f-pressed"));
+  };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "f" || e.key === "F") pressF();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  return (
+    <section className="container section wheel-f" id="wheel-f">
+      <Reveal>
+        <div className="wheel-f-inner">
+          <div className="wheel-f-wheel">
+            <HelmWheel size={280} spin="slow" />
+          </div>
+          <div className="wheel-f-side">
+            <button
+              className={`press-f ${flash ? "is-flash" : ""}`}
+              onClick={pressF}
+            >
+              {flash ? "F received" : "Press F"}
+            </button>
+          </div>
+        </div>
+      </Reveal>
+    </section>);
+
+}
+
+/* ============================================================
    Anatomy — How it works (3 numbered steps)
    ============================================================ */
 const HOW_IT_WORKS_STEPS = [
@@ -413,4 +456,4 @@ function Footer() {
 
 }
 
-Object.assign(window, { Nav, Hero, Anatomy, Workflows, Features, FAQ, FinalCTA, Footer, Reveal });
+Object.assign(window, { Nav, Hero, WheelFSection, Anatomy, Workflows, Features, FAQ, FinalCTA, Footer, Reveal });

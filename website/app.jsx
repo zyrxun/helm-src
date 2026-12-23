@@ -26,6 +26,7 @@ function App() {
         sub={t.subhead}
         demoStage={t.demoState}
       />
+      <WheelFSection />
       <Anatomy />
       <Workflows />
       <Features />

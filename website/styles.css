@@ -512,6 +512,44 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ============================================================
+   Wheel + Press F — draft band
+   ============================================================ */
+.wheel-f-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .wheel-f-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; justify-items: center; text-align: center; }
+}
+.wheel-f-wheel { display: flex; justify-content: center; }
+.press-f {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--helm-chalk);
+  background: transparent;
+  border: 0.5px solid var(--border-ghost);
+  border-radius: var(--r-button);
+  padding: 16px 24px;
+  cursor: pointer;
+  animation: press-f-pulse 2.4s ease-in-out infinite;
+}
+.press-f.is-flash {
+  border-color: var(--helm-gold);
+  color: var(--helm-gold);
+  animation: none;
+}
+@keyframes press-f-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press-f { animation: none; opacity: 1; }
+}
+
+/* ============================================================
    Anatomy — How it works
    One panel, four columns, hairline dividers. No card wall.
    ============================================================ */
