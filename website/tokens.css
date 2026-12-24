@@ -75,11 +75,8 @@
   --gate-bg: #0b0c0d;
   --gate-fg: #eeede8;
   --gate-border: rgba(255, 255, 255, 0.16);
-  --gate-dot-y: #FEBC2E;
-  --gate-dot-idle: rgba(255, 255, 255, 0.24);
-  --gate-glass: rgba(255, 255, 255, 0.08);
-  --gate-glass-border: rgba(255, 255, 255, 0.18);
-  --gate-glass-hair: rgba(255, 255, 255, 0.12);
+  --gate-row: rgba(10, 22, 40, 0.5);
+  --gate-cursor-fill: #17191D;
   --helm-glow: rgba(212, 175, 106, 0.35);
 
   /* ---------- Type ---------- */

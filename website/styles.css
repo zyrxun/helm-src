@@ -512,7 +512,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ============================================================
-   Wheel + Press F — lock screen draft v3
+   Wheel + Press F — lock screen draft v5
+   Unlock mirrors the real app demo: wheel flies to the menubar
+   icon, popover drops with the workflow rows, cursor runs a
+   workflow, toast, then the gate fades into the site.
    ============================================================ */
 body.is-locked { overflow: hidden; }
 .lock-gate {
@@ -527,7 +530,6 @@ body.is-locked { overflow: hidden; }
   transition: opacity 700ms cubic-bezier(.4, 0, .2, 1);
 }
 .lock-gate.is-open { opacity: 0; pointer-events: none; }
-.lock-wheel-wrap { display: flex; }
 .lock-wheel-fly svg {
   filter: drop-shadow(0 0 18px var(--helm-glow));
 }
@@ -536,6 +538,7 @@ body.is-locked { overflow: hidden; }
   font-weight: 600;
   font-size: 16px;
   letter-spacing: 0.08em;
+  white-space: nowrap;
   color: var(--gate-fg);
   background: transparent;
   border: 0.5px solid var(--gate-border);
@@ -549,7 +552,7 @@ body.is-locked { overflow: hidden; }
   50% { opacity: 0.2; }
 }
 
-/* ---------- Stage 2: mac desktop scene ---------- */
+/* ---------- mac scene ---------- */
 .mac-scene {
   position: absolute;
   inset: 0;
@@ -572,6 +575,13 @@ body.is-locked { overflow: hidden; }
   border-bottom: 0.5px solid var(--menubar-border);
 }
 .mac-menubar .mac-app { font-weight: 700; }
+.mac-menubar-icon {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+}
 .mac-desktop {
   flex: 1;
   position: relative;
@@ -582,42 +592,148 @@ body.is-locked { overflow: hidden; }
   background-color: var(--gate-bg);
 }
 
-/* workspace icon — the flying wheel lands here */
-.w-icon {
+/* left copy — mirrors the demo's headline side */
+.w-side {
   position: absolute;
-  left: 10%;
-  top: 18%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  left: 8%;
+  top: 30%;
+  width: 36%;
 }
-.w-icon-glyph { display: flex; }
-.w-icon span {
+.w-head {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 3.4vw, 48px);
+  color: var(--helm-chalk);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.js .w-copy { opacity: 0; transform: translateY(8px); transition: opacity 400ms ease-out 200ms, transform 400ms ease-out 200ms; }
+.mac-scene.run .w-copy { opacity: 1; transform: none; }
+.w-copy-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--helm-gold);
+  margin-bottom: 12px;
+}
+.glass-copy {
+  font-size: 16px;
+  color: var(--helm-fog);
+  margin: 0 0 12px;
+  max-width: 40ch;
+}
+.w-copy-meta {
   font-family: var(--font-mono);
   font-size: 11px;
+  color: var(--helm-fog-dim);
+}
+
+/* popover — drops from the menubar icon */
+.w-pop {
+  position: absolute;
+  right: 20px;
+  top: 40px;
+  width: 300px;
+  background: var(--helm-navy);
+  border: 0.5px solid var(--gate-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px var(--shadow-pop);
+  padding: 12px;
   color: var(--gate-fg);
 }
-.w-icon.is-lit span { color: var(--helm-gold); }
-.w-icon.is-lit svg { filter: brightness(1.3); }
+.js .w-pop { opacity: 0; transform: translateY(-8px) scale(0.98); }
+.mac-scene.pop .w-pop { opacity: 1; transform: none; transition: opacity 280ms ease-out, transform 280ms ease-out; }
+.w-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 12px;
+}
+.w-pop-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--helm-gold);
+  letter-spacing: var(--track-display);
+}
+.w-row {
+  background: var(--gate-row);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mac-scene.run .w-row.is-running { border-color: var(--helm-gold); }
+.w-row-text { flex: 1; min-width: 0; }
+.w-row-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--helm-chalk);
+}
+.w-row-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--helm-fog);
+}
+.w-row-sub.is-running { color: var(--helm-green); }
+.w-row-hotkey {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--helm-fog-dim);
+}
+.w-row-stop {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--helm-chalk);
+}
+.js .w-row-items { display: none; }
+.mac-scene.run .w-row-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding-left: 24px;
+  font-size: 11px;
+  color: var(--helm-fog);
+}
+.w-pop-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--helm-fog-dim);
+}
 
-/* cursor — waits hidden, glides to the icon once the gate opens */
-.w-cursor {
+/* cursor — macOS arrow, two legs: menubar icon, then the row */
+.js .w-cursor {
   position: absolute;
-  left: calc(10% + 15px);
-  top: calc(18% + 22px);
+  left: calc(100% - 34px);
+  top: 5px;
   z-index: 4;
   opacity: 0;
+  transform: translate(0, 420px);
 }
 .mac-scene.is-up .w-cursor {
-  animation: w-glide 800ms cubic-bezier(.4, 0, .2, 1) 900ms both;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: transform 800ms cubic-bezier(.4, 0, .2, 1) 1100ms, opacity 200ms ease-out 1100ms;
 }
-@keyframes w-glide {
-  0% { transform: translate(560px, 480px); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: translate(0, 0); opacity: 1; }
+.mac-scene.pop .w-cursor {
+  transform: translate(-160px, 265px);
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1) 100ms;
 }
 .w-cursor svg { display: block; }
+.w-cursor svg path {
+  fill: var(--gate-cursor-fill);
+  stroke: var(--gate-fg);
+  stroke-width: 0.9;
+}
 .w-click-ring {
   position: absolute;
   top: -6px;
@@ -628,27 +744,42 @@ body.is-locked { overflow: hidden; }
   border: 0.5px solid var(--helm-gold);
   opacity: 0;
 }
-.mac-scene.is-up .w-click-ring {
-  animation: w-ring 360ms ease-out 1.8s both;
-}
+.mac-scene.is-up .w-click-ring { animation: w-ring 360ms ease-out 1950ms both; }
+.mac-scene.pop .w-click-ring { animation: w-ring 360ms ease-out 800ms both; }
 @keyframes w-ring {
   from { transform: scale(0.4); opacity: 1; }
   to { transform: scale(1.5); opacity: 0; }
 }
 
-/* ---------- Stage 1: lock front (wheel flies away on F) ---------- */
+/* toast */
+.w-toast {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  background: var(--helm-abyss);
+  border: 0.5px solid var(--gate-border);
+  color: var(--helm-chalk);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--r-card);
+}
+.js .w-toast { opacity: 0; transform: translateY(6px); transition: opacity 280ms ease-out, transform 280ms ease-out; }
+.mac-scene.run .w-toast { opacity: 1; transform: none; }
+
+/* ---------- stage 1: lock front ---------- */
 .lock-front {
   position: absolute;
   inset: 0;
   z-index: 2;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 48px;
+  gap: 144px;
 }
-@media (min-width: 600px) {
-  .lock-front { flex-direction: row; justify-content: space-between; gap: 0; padding: 0 10vw; }
+@media (max-width: 600px) {
+  .lock-front { flex-direction: column; gap: 48px; }
 }
 .lock-front.is-flying { pointer-events: none; }
 .lock-wheel-fly {
@@ -662,86 +793,12 @@ body.is-locked { overflow: hidden; }
   transition: opacity 250ms ease-out;
 }
 
-/* ---------- Stage 3: iOS-glass windows ---------- */
-.glass-win {
-  position: absolute;
-  color: var(--gate-fg);
-  background: var(--gate-glass);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 0.5px solid var(--gate-glass-border);
-  border-radius: 10px;
-  box-shadow: 0 18px 40px var(--shadow-pop);
-  overflow: hidden;
-}
-.js .glass-win {
-  opacity: 0;
-  transform: translateY(10px) scale(0.96);
-  transition: opacity 220ms ease-out, transform 220ms ease-out;
-}
-.js .glass-win.is-open { opacity: 1; transform: none; }
-.glass-win.w1 { left: 30%; top: 20%; width: 300px; }
-.glass-win.w2 { left: 44%; top: 34%; width: 320px; transition-delay: 180ms; }
-.glass-win.w3 { left: 58%; top: 14%; width: 240px; transition-delay: 360ms; }
-@media (max-width: 900px) {
-  .glass-win.w1 { left: 6%; top: 16%; width: min(300px, 60%); }
-  .glass-win.w2 { left: 14%; top: 42%; width: min(320px, 64%); }
-  .glass-win.w3 { left: 40%; top: 10%; width: min(240px, 48%); }
-}
-.glass-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 0.5px solid var(--gate-glass-hair);
-}
-.glass-title .tl { width: 10px; height: 10px; border-radius: 50%; }
-.glass-title .tl.r { background: var(--helm-alert); }
-.glass-title .tl.y { background: var(--gate-dot-y); }
-.glass-title .tl.g { background: var(--signal); }
-.glass-win.w2 .dot, .glass-win.w3 .dot { background: var(--gate-dot-idle); }
-.glass-name {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  margin-left: 4px;
-}
-.glass-body { padding: 16px; }
-.glass-head {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--helm-chalk);
-  margin: 0 0 8px;
-}
-.glass-copy {
-  font-size: 12px;
-  color: var(--helm-fog);
-  margin: 0 0 12px;
-}
-.glass-btn {
-  display: inline-flex;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 12px;
-  color: var(--helm-gold);
-  border: 0.5px solid var(--helm-gold);
-  border-radius: 0;
-  padding: 8px 12px;
-}
-.glass-btn:hover { background: var(--helm-gold); color: var(--helm-abyss); }
-.glass-row {
-  font-size: 12px;
-  color: var(--gate-fg);
-  margin: 0 0 8px;
-}
-.glass-row:last-child { margin-bottom: 0; }
-.glass-row strong { color: var(--helm-chalk); margin-right: 8px; }
-
 @media (prefers-reduced-motion: reduce) {
   .press-f { animation: none; opacity: 1; }
   .lock-wheel-fly, .mac-scene { transition: none; }
-  .w-cursor, .w-click-ring { animation: none; opacity: 0; }
-  .js .glass-win { opacity: 1; transform: none; transition: none; }
+  .w-cursor, .w-click-ring, .w-toast { animation: none; opacity: 0; }
+  .js .w-pop, .js .w-copy { opacity: 1; transform: none; transition: none; }
+  .mac-scene.pop .w-cursor { transform: translate(-160px, 265px); }
 }
 
 /* ============================================================

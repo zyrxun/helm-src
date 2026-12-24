@@ -163,9 +163,10 @@ function LockGate() {
     window.dispatchEvent(new CustomEvent("helm:f-pressed"));
     setStage("flight");
     after(750, () => setStage("mac"));
-    after(2300, () => setStage("windows"));
-    after(3400, () => setStage("open"));
-    after(4150, () => setGone(true));
+    after(2100, () => setStage("pop"));
+    after(2900, () => setStage("run"));
+    after(4400, () => setStage("open"));
+    after(5100, () => setGone(true));
   };
   // When the mac scene mounts, fly the wheel from screen centre to its icon slot.
   useEffect(() => {
@@ -194,63 +195,84 @@ function LockGate() {
   }, [gone]);
   if (gone) return null;
   const sceneUp = stage !== "lock";
+  const running = stage === "run" || stage === "open";
+  const popover = stage === "pop" || running;
   return (
     <div className={`lock-gate ${stage === "open" ? "is-open" : ""}`}>
       {sceneUp && (
-      <div className={`mac-scene ${sceneUp ? "is-up" : ""}`}>
+      <div className={`mac-scene ${sceneUp ? "is-up" : ""} ${popover ? "pop" : ""} ${running ? "run" : ""}`}>
         <div className="mac-menubar">
-          <span className="mac-app">Helm</span>
+          <span className="mac-app">Finder</span>
           <span>File</span>
           <span>Edit</span>
           <span>View</span>
-          <span>Window</span>
-          <span>Help</span>
+          <div className="mac-menubar-icon" ref={iconRef}>
+            <HelmWheel size={16} state={running ? "running" : "idle"} spin={running ? "fast" : "slow"} />
+          </div>
         </div>
         <div className="mac-desktop">
-          <div className={`w-icon ${stage !== "flight" && stage !== "lock" ? "is-lit" : ""}`}>
-            <div className="w-icon-glyph" ref={iconRef}>
-              <HelmWheel size={44} />
+          <div className="w-side">
+            <h2 className="w-head">Your stack is ready.</h2>
+            <div className={`w-copy ${running ? "is-in" : ""}`}>
+              <div className="w-copy-name">Deep work</div>
+              <p className="glass-copy">Editor, terminal, and reader. Notifications silenced, nothing between you and the work.</p>
+              <div className="w-copy-meta">VS Code, Terminal, Reader, Do Not Disturb</div>
             </div>
-            <span>Open workspace</span>
+          </div>
+          <div className="w-pop">
+            <div className="w-pop-head">
+              <HelmWheel size={16} />
+              <span className="w-pop-name">Helm</span>
+            </div>
+            <div className="w-row">
+              <HelmWheel size={18} />
+              <div className="w-row-text">
+                <span className="w-row-name">Morning</span>
+                <span className="w-row-sub">4 apps, 1 playlist</span>
+              </div>
+              <span className="w-row-hotkey">⌃⌥M</span>
+            </div>
+            <div className="w-row">
+              <HelmWheel size={18} />
+              <div className="w-row-text">
+                <span className="w-row-name">Standup</span>
+                <span className="w-row-sub">3 apps, DND on</span>
+              </div>
+              <span className="w-row-hotkey">⌃⌥S</span>
+            </div>
+            <div className={`w-row ${running ? "is-running" : ""}`}>
+              {running ? <HelmWheel size={18} state="running" spin="fast" /> : <HelmWheel size={18} />}
+              <div className="w-row-text">
+                <span className="w-row-name">Deep work</span>
+                <span className={`w-row-sub ${running ? "is-running" : ""}`}>{running ? "Running" : "3 apps, DND on"}</span>
+              </div>
+              {running ? <span className="w-row-stop">Stop</span> : <span className="w-row-hotkey">⌃⌥D</span>}
+              {running && (
+                <div className="w-row-items">
+                  <span>VS Code</span>
+                  <span>Terminal</span>
+                  <span>Reader</span>
+                </div>
+              )}
+            </div>
+            <div className="w-row">
+              <HelmWheel size={18} />
+              <div className="w-row-text">
+                <span className="w-row-name">Design review</span>
+                <span className="w-row-sub">Figma, 2 tabs, Loom</span>
+              </div>
+              <span className="w-row-hotkey">⌃⌥R</span>
+            </div>
+            <div className="w-pop-foot">
+              <span>Expand details</span>
+              <span>5 workflows</span>
+            </div>
           </div>
           <div className="w-cursor">
             <Glyph name="cursor" size={18} />
             <span className="w-click-ring" />
           </div>
-          <div className={`glass-win w1 ${stage !== "flight" && stage !== "lock" && stage !== "mac" ? "is-open" : ""}`}>
-            <div className="glass-title">
-              <span className="tl r" /><span className="tl y" /><span className="tl g" />
-              <span className="glass-name">Helm</span>
-            </div>
-            <div className="glass-body">
-              <h3 className="glass-head">Take the wheel.</h3>
-              <p className="glass-copy">One click. Your entire stack is running.</p>
-              <a className="glass-btn" href="/download?src=gate">Download for macOS</a>
-            </div>
-          </div>
-          <div className={`glass-win w2 ${stage === "windows" || stage === "open" ? "is-open" : ""}`}>
-            <div className="glass-title">
-              <span className="tl r" /><span className="tl y" /><span className="tl g" />
-              <span className="glass-name">Workflows</span>
-            </div>
-            <div className="glass-body">
-              <p className="glass-row"><strong>Mornings</strong> Mail, Calendar, Notion, Slack</p>
-              <p className="glass-row"><strong>Deep work</strong> VS Code, Linear, Spotify</p>
-              <p className="glass-row"><strong>On-call</strong> Datadog, PagerDuty, Terminal, Zoom</p>
-            </div>
-          </div>
-          <div className={`glass-win w3 ${stage === "windows" || stage === "open" ? "is-open" : ""}`}>
-            <div className="glass-title">
-              <span className="tl r" /><span className="tl y" /><span className="tl g" />
-              <span className="glass-name">Features</span>
-            </div>
-            <div className="glass-body">
-              <p className="glass-row">Menu bar native</p>
-              <p className="glass-row">JXA automation</p>
-              <p className="glass-row">Local config</p>
-              <p className="glass-row">Everything is editable</p>
-            </div>
-          </div>
+          <div className={`w-toast ${running ? "is-in" : ""}`}>Deep work is ready.</div>
         </div>
       </div>
       )}
