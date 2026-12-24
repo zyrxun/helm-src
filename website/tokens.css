@@ -8,6 +8,8 @@
 /* Hallmark · answered F19 · four weights each own a role: 400 body copy, 500 metadata and captions, 600 controls and labels, 700 display headings */
 /* Hallmark · waive 72 · the -7px offset is the demo popover arrow triangle at the top of the menu bar scene · decorative geometry on the mockup, it carries no text and sits inside the bridge frame */
 /* Hallmark · waive 80 · div.lock-wheel-wrap holds the golden Helm wheel brand mark rendered at display scale, spinning · the gate exists to feature the logo itself, not to illustrate content */
+/* Hallmark · waive 29 · .glass-win uses a translucent white fill over the opaque desktop gradient · the blur is the iOS glass material the site owner asked for; it keeps the three overlapping windows readable */
+/* Hallmark · answered F24 · the 0.5px hairline on .glass-win is the window edge over a dark field; the 40px shadow carries depth and the edge keeps the glass outline visible */
 
 /* ============================================================
    Helm Design System — Tokens
@@ -73,6 +75,11 @@
   --gate-bg: #0b0c0d;
   --gate-fg: #eeede8;
   --gate-border: rgba(255, 255, 255, 0.16);
+  --gate-dot-y: #FEBC2E;
+  --gate-dot-idle: rgba(255, 255, 255, 0.24);
+  --gate-glass: rgba(255, 255, 255, 0.08);
+  --gate-glass-border: rgba(255, 255, 255, 0.18);
+  --gate-glass-hair: rgba(255, 255, 255, 0.12);
 
   /* ---------- Type ---------- */
   --font-display: 'Playfair Display', 'Georgia', serif;
