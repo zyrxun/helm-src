@@ -8,7 +8,7 @@
 /* Hallmark · answered F19 · four weights each own a role: 400 body copy, 500 metadata and captions, 600 controls and labels, 700 display headings */
 /* Hallmark · waive 72 · the -7px offset is the demo popover arrow triangle at the top of the menu bar scene · decorative geometry on the mockup, it carries no text and sits inside the bridge frame */
 /* Hallmark · waive 80 · div.lock-wheel-wrap holds the golden Helm wheel brand mark rendered at display scale, spinning · the gate exists to feature the logo itself, not to illustrate content */
-/* Hallmark · waive 29 · .glass-win uses a translucent white fill over the opaque desktop gradient · the blur is the iOS glass material the site owner asked for; it keeps the three overlapping windows readable */
+/* Hallmark · waive 29 · mac-menubar, w-pop, dock, w-toast use backdrop-filter blur 18-30px over the wallpaper · vibrancy is the native macos material, it lets the wallpaper bleed through the workflows popover */
 /* Hallmark · answered F24 · the 0.5px hairline on .glass-win is the window edge over a dark field; the 40px shadow carries depth and the edge keeps the glass outline visible */
 
 /* ============================================================
@@ -78,6 +78,58 @@
   --gate-row: rgba(10, 22, 40, 0.5);
   --gate-cursor-fill: #17191D;
   --helm-glow: rgba(212, 175, 106, 0.35);
+
+  /* ---------- Mac scene (lock-screen environment) ---------- */
+  --mb-fg: #F5F5F7;
+  --mb-bg: rgba(16, 22, 32, 0.36);
+  --mb-bg-solid: rgba(14, 19, 27, 0.85);
+  --mb-hair: rgba(0, 0, 0, 0.3);
+  --mb-inset: rgba(255, 255, 255, 0.06);
+  --mb-text-shadow: rgba(0, 0, 0, 0.35);
+  --icon-run-bg: rgba(255, 255, 255, 0.1);
+  --wallpaper-base: #0A1424;
+  --wallpaper:
+    linear-gradient(112deg, transparent 32%, rgba(96, 150, 224, 0.1) 43%, rgba(212, 175, 106, 0.07) 50%, rgba(96, 150, 224, 0.05) 57%, transparent 67%),
+    radial-gradient(ellipse 60% 48% at 82% 4%, rgba(212, 175, 106, 0.15), transparent 62%),
+    radial-gradient(ellipse 72% 62% at 15% 34%, rgba(74, 124, 196, 0.22), transparent 63%),
+    radial-gradient(ellipse 60% 40% at 58% 100%, rgba(64, 201, 175, 0.1), transparent 65%),
+    linear-gradient(180deg, #12233D 0%, #0C1830 44%, #081020 100%);
+  --vignette: radial-gradient(120% 120% at 50% 42%, transparent 55%, rgba(3, 7, 15, 0.55) 100%);
+  --pop-glass: rgba(30, 38, 52, 0.55);
+  --pop-glass-solid: rgba(23, 29, 40, 0.94);
+  --pop-hair: rgba(255, 255, 255, 0.14);
+  --pop-inset: rgba(255, 255, 255, 0.08);
+  --pop-shadow-soft: rgba(0, 0, 0, 0.3);
+  --row-glass: rgba(255, 255, 255, 0.07);
+  --row-hair: rgba(255, 255, 255, 0.1);
+  --row-run-fill: rgba(212, 175, 106, 0.08);
+  --toast-glass: rgba(10, 22, 40, 0.85);
+  --toast-shadow: rgba(0, 0, 0, 0.45);
+  --cursor-shadow: rgba(0, 0, 0, 0.5);
+  --head-shadow: rgba(0, 0, 0, 0.45);
+  --copy-shadow: rgba(0, 0, 0, 0.4);
+  --dock-bg: rgba(38, 46, 60, 0.36);
+  --dock-bg-solid: rgba(28, 34, 44, 0.85);
+  --dock-shadow: rgba(0, 0, 0, 0.45);
+  --dock-inset: rgba(255, 255, 255, 0.14);
+  --dock-dot: rgba(245, 245, 247, 0.85);
+  --dock-sep: rgba(255, 255, 255, 0.22);
+  --dock-border: rgba(255, 255, 255, 0.16);
+  --tile-shadow: rgba(0, 0, 0, 0.35);
+  --tile-inset: rgba(255, 255, 255, 0.28);
+  --tile-hair: rgba(255, 255, 255, 0.1);
+  --tile-files-a: #6FB6F9;
+  --tile-files-b: #2E7CD6;
+  --tile-term-a: #343941;
+  --tile-term-b: #14171D;
+  --tile-code-a: #3D6EEA;
+  --tile-code-b: #2547B8;
+  --tile-mail-a: #4FA3E8;
+  --tile-mail-b: #1F63C4;
+  --tile-web-a: #2FB6C9;
+  --tile-web-b: #1877A5;
+  --tile-music-a: #FB6478;
+  --tile-music-b: #E03A56;
 
   /* ---------- Type ---------- */
   --font-display: 'Playfair Display', 'Georgia', serif;

@@ -1,7 +1,23 @@
 /* Helm — wheel mark, inline SVG component
  * Renders the 8-spoke ship's wheel. Color and state set via props
  * so the same component covers idle (gold), running (green), and
- * any size. Match the brand-doc construction exactly.
+ * any size.
+ *
+ * Construction (viewBox 0 0 64 64, center 32,32 — all coordinates
+ * computed from fixed radii at exact angles, nothing eyeballed):
+ *   - rim band        circle r 22.0, stroke 3.4  (band spans r 20.3–23.7)
+ *   - inner accent    circle r 18.4, stroke 1.4  (double-line rim depth)
+ *   - 8 spokes        shafts r 7.0→22.0, stroke 2.4 (ends tucked under
+ *                     hub disc and rim band, so joints are always clean)
+ *   - 8 handles       pegs r 22.3→27.8, stroke 3.4, round caps — each
+ *                     spoke exits the rim as a handle and reads as a
+ *                     rounded peg from r 23.7 out to r 29.5
+ *   - hub             solid disc r 8.2, stroke 2.2 (outer edge 9.3)
+ *   - bolt ring       6 bolts r 1.15 on a r 5.0 bolt circle at
+ *                     30°+60°k (rendered at size ≥ 48 so small renders
+ *                     stay crisp instead of aliasing into noise)
+ *   - axle            center dot r 2.6
+ * Spokes sit at exact 45° intervals: 0°, 45°, …, 315°.
  */
 
 function HelmWheel({ size = 24, state = "idle", spin = "none", className = "", style = {} }) {
@@ -18,35 +34,66 @@ function HelmWheel({ size = 24, state = "idle", spin = "none", className = "", s
     : spin === "slow" ? "helm-spin-slow"
     : "";
 
+  // Exact polar placement: [x, y] for radius r at angle deg, 3-decimal grid.
+  const pt = (r, deg) => {
+    const a = (deg * Math.PI) / 180;
+    return [(32 + r * Math.cos(a)).toFixed(3), (32 + r * Math.sin(a)).toFixed(3)];
+  };
+
+  // 8 spokes at perfect 45° intervals; each is a shaft (under the hub and
+  // rim) plus a handle peg that emerges beyond the rim.
+  const spokes = [0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+    const shaft = { x1: pt(7.0, deg), x2: pt(22.0, deg) };
+    const handle = { x1: pt(22.3, deg), x2: pt(27.2, deg) };
+    return { deg, shaft, handle };
+  });
+
+  // 6-bolt ring on the hub face, offset 30° so no bolt sits under a spoke.
+  const bolts = [30, 90, 150, 210, 270, 330].map((deg) => {
+    const [cx, cy] = pt(5.0, deg);
+    return { cx, cy };
+  });
+
+  const detailed = size >= 48;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="0 0 64 64"
       className={`${spinClass} ${className}`.trim()}
       style={{ display: "block", ...style }}
       aria-hidden="true"
     >
-      {/* Rim */}
-      <circle cx="50" cy="50" r="38" fill="none" stroke={palette.stroke} strokeWidth="3.8" />
-      {/* Handle knobs — 4 cardinal larger, 4 diagonal slightly smaller */}
-      <circle cx="50" cy="8"  r="6.5" fill={palette.stroke} />
-      <circle cx="50" cy="92" r="6.5" fill={palette.stroke} />
-      <circle cx="8"  cy="50" r="6.5" fill={palette.stroke} />
-      <circle cx="92" cy="50" r="6.5" fill={palette.stroke} />
-      <circle cx="22.3" cy="22.3" r="5.5" fill={palette.stroke} />
-      <circle cx="77.7" cy="22.3" r="5.5" fill={palette.stroke} />
-      <circle cx="22.3" cy="77.7" r="5.5" fill={palette.stroke} />
-      <circle cx="77.7" cy="77.7" r="5.5" fill={palette.stroke} />
-      {/* Spokes */}
-      <line x1="50" y1="8"  x2="50" y2="92" stroke={palette.stroke} strokeWidth="3.2" strokeLinecap="round" />
-      <line x1="8"  y1="50" x2="92" y2="50" stroke={palette.stroke} strokeWidth="3.2" strokeLinecap="round" />
-      <line x1="22.3" y1="22.3" x2="77.7" y2="77.7" stroke={palette.stroke} strokeWidth="3.2" strokeLinecap="round" />
-      <line x1="77.7" y1="22.3" x2="22.3" y2="77.7" stroke={palette.stroke} strokeWidth="3.2" strokeLinecap="round" />
-      {/* Hub ring + dot */}
-      <circle cx="50" cy="50" r="9"   fill={palette.hubFill} stroke={palette.stroke} strokeWidth="3.2" />
-      <circle cx="50" cy="50" r="3.5" fill={palette.stroke} />
+      {/* Inner accent ring (double-line rim depth, under the spokes) */}
+      <circle cx="32" cy="32" r="18.4" fill="none" stroke={palette.stroke} strokeWidth="1.4" />
+
+      {/* Spoke shafts + handle pegs */}
+      {spokes.map(({ deg, shaft, handle }) => (
+        <g key={deg}>
+          <line
+            x1={shaft.x1[0]} y1={shaft.x1[1]}
+            x2={shaft.x2[0]} y2={shaft.x2[1]}
+            stroke={palette.stroke} strokeWidth="2.4"
+          />
+          <line
+            x1={handle.x1[0]} y1={handle.x1[1]}
+            x2={handle.x2[0]} y2={handle.x2[1]}
+            stroke={palette.stroke} strokeWidth="3.4" strokeLinecap="round"
+          />
+        </g>
+      ))}
+
+      {/* Rim band (drawn over the spoke ends for clean joints) */}
+      <circle cx="32" cy="32" r="22" fill="none" stroke={palette.stroke} strokeWidth="3.4" />
+
+      {/* Solid hub + bolt ring + axle */}
+      <circle cx="32" cy="32" r="8.2" fill={palette.hubFill} stroke={palette.stroke} strokeWidth="2.2" />
+      {detailed && bolts.map(({ cx, cy }, i) => (
+        <circle key={i} cx={cx} cy={cy} r="1.15" fill={palette.stroke} />
+      ))}
+      <circle cx="32" cy="32" r="2.6" fill={palette.stroke} />
     </svg>
   );
 }

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Helm — metallic gold hero wheel</title>
+  <!-- Same iconic geometry as website/wheel.jsx at 8x scale:
+       rim r22 sw3.4, groove r18.4 sw1.4, 8 spokes r7-22 sw2.4,
+       8 pegs r22.3-27.2 sw3.4 round-cap, hub r8.2 sw2.2,
+       6 bolts r1.15 on r5 at 30deg+60k, axle r2.6. -->
+  <defs>
+    <!-- global light: one vertical metal gradient shared by every gold body -->
+    <linearGradient id="goldV" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="256" y2="492">
+      <stop offset="0" stop-color="#f8e9ad"/>
+      <stop offset="0.10" stop-color="#eed491"/>
+      <stop offset="0.26" stop-color="#d8b46e"/>
+      <stop offset="0.44" stop-color="#c09147"/>
+      <stop offset="0.60" stop-color="#9d7733"/>
+      <stop offset="0.72" stop-color="#8a6828"/>
+      <stop offset="0.84" stop-color="#ad853e"/>
+      <stop offset="0.94" stop-color="#dec17c"/>
+      <stop offset="1" stop-color="#f3e09f"/>
+    </linearGradient>
+    <linearGradient id="edgeHi" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="256" y2="492">
+      <stop offset="0" stop-color="#fff4c6"/>
+      <stop offset="0.3" stop-color="#eccf8b"/>
+      <stop offset="0.62" stop-color="#8a6a2e"/>
+      <stop offset="1" stop-color="#e9d090"/>
+    </linearGradient>
+    <linearGradient id="edgeLo" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="256" y2="492">
+      <stop offset="0" stop-color="#b08a45"/>
+      <stop offset="0.5" stop-color="#61471a"/>
+      <stop offset="1" stop-color="#a2803e"/>
+    </linearGradient>
+    <linearGradient id="groove" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="256" y2="492">
+      <stop offset="0" stop-color="#c9a85f"/>
+      <stop offset="0.25" stop-color="#8e6c2c"/>
+      <stop offset="0.55" stop-color="#5a4218"/>
+      <stop offset="0.8" stop-color="#7c5d26"/>
+      <stop offset="1" stop-color="#c4a25c"/>
+    </linearGradient>
+    <radialGradient id="hubFace" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="65.6" fx="235" fy="233">
+      <stop offset="0" stop-color="#f9ecc0"/>
+      <stop offset="0.30" stop-color="#efd392"/>
+      <stop offset="0.55" stop-color="#dab269"/>
+      <stop offset="0.78" stop-color="#b58944"/>
+      <stop offset="0.92" stop-color="#8a662c"/>
+      <stop offset="1" stop-color="#6e511e"/>
+    </radialGradient>
+    <radialGradient id="boltDome" cx="0.36" cy="0.30" r="0.78">
+      <stop offset="0" stop-color="#fdf2cc"/>
+      <stop offset="0.4" stop-color="#e9cd87"/>
+      <stop offset="0.75" stop-color="#b9934e"/>
+      <stop offset="1" stop-color="#77571f"/>
+    </radialGradient>
+    <radialGradient id="axleFace" cx="0.42" cy="0.38" r="0.9">
+      <stop offset="0" stop-color="#f6e5ae"/>
+      <stop offset="0.5" stop-color="#e6c684"/>
+      <stop offset="1" stop-color="#96702e"/>
+    </radialGradient>
+    <!-- glass sweep: continuous diagonal glare band in global space -->
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="430" y2="470">
+      <stop offset="0" stop-color="#fff6da" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#fff6da" stop-opacity="0"/>
+      <stop offset="0.36" stop-color="#fff8e2" stop-opacity="0.20"/>
+      <stop offset="0.44" stop-color="#fff6da" stop-opacity="0.07"/>
+      <stop offset="0.52" stop-color="#fff6da" stop-opacity="0"/>
+      <stop offset="0.74" stop-color="#fff6da" stop-opacity="0.05"/>
+      <stop offset="0.80" stop-color="#fff6da" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff6da" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="262">
+      <stop offset="0" stop-color="#d4af6a" stop-opacity="0.13"/>
+      <stop offset="0.55" stop-color="#d4af6a" stop-opacity="0.045"/>
+      <stop offset="1" stop-color="#d4af6a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="hubShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#020609" flood-opacity="0.3"/>
+    </filter>
+    <filter id="soft3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.1"/></filter>
+  </defs>
+  <circle cx="256" cy="256" r="262" fill="url(#warmGlow)"/>
+  <!-- soft contact shadow: ring silhouette only, so the open wheel center stays clean -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#020609" stroke-width="56" opacity="0.5" filter="url(#shadowBlur)"/>
+  <g>
+    <circle cx="256" cy="256" r="147.2" fill="none" stroke="url(#groove)" stroke-width="11.2" />
+    <circle cx="256" cy="256" r="121.2" fill="none" stroke="#4a3510" stroke-width="2.4" opacity="0.65"/>
+    <circle cx="256" cy="256" r="127.6" fill="none" stroke="#ecd9a0" stroke-width="2.4" opacity="0.7"/>
+    <line x1="312" y1="256" x2="432" y2="256" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="295.6" y1="295.6" x2="380.45" y2="380.45" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="256" y1="312" x2="256" y2="432" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="216.4" y1="295.6" x2="131.55" y2="380.45" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="200" y1="256" x2="80" y2="256" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="216.4" y1="216.4" x2="131.55" y2="131.55" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="256" y1="200" x2="256" y2="80" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="295.6" y1="216.4" x2="380.45" y2="131.55" stroke="url(#goldV)" stroke-width="19.2" />
+    <line x1="308.42" y1="255.62" x2="426.82" y2="255.62" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="292.96" y1="292.96" x2="376.68" y2="376.68" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="255.62" y1="308.42" x2="255.62" y2="426.82" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="218.28" y1="292.96" x2="134.56" y2="376.68" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="202.82" y1="255.62" x2="84.42" y2="255.62" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="218.28" y1="218.28" x2="134.56" y2="134.56" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="255.62" y1="202.82" x2="255.62" y2="84.42" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="292.96" y1="218.28" x2="376.68" y2="134.56" stroke="#f9e8b0" stroke-width="6.8" opacity="0.6" stroke-linecap="round"/>
+    <line x1="429.18" y1="256.5" x2="443.58" y2="256.5" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="378.57" y1="378.69" x2="388.75" y2="388.87" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="256.38" y1="429.3" x2="256.38" y2="443.7" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="134.19" y1="378.69" x2="124.01" y2="388.87" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="83.58" y1="256.5" x2="69.18" y2="256.5" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="134.19" y1="134.31" x2="124.01" y2="124.13" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="256.38" y1="83.7" x2="256.38" y2="69.3" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="378.57" y1="134.31" x2="388.75" y2="124.13" stroke="#000000" stroke-width="27.2" opacity="0.22" stroke-linecap="round"/>
+    <line x1="434.4" y1="256" x2="473.6" y2="256" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="382.15" y1="382.15" x2="409.87" y2="409.87" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="256" y1="434.4" x2="256" y2="473.6" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="129.85" y1="382.15" x2="102.13" y2="409.87" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="77.6" y1="256" x2="38.4" y2="256" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="129.85" y1="129.85" x2="102.13" y2="102.13" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="256" y1="77.6" x2="256" y2="38.4" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="382.15" y1="129.85" x2="409.87" y2="102.13" stroke="url(#goldV)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="439.5" y1="255.5" x2="465.1" y2="255.5" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="385.61" y1="385.61" x2="403.71" y2="403.71" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="255.5" y1="439.5" x2="255.5" y2="465.1" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="125.39" y1="385.61" x2="107.29" y2="403.71" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="71.5" y1="255.5" x2="45.9" y2="255.5" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="125.39" y1="125.39" x2="107.29" y2="107.29" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="255.5" y1="71.5" x2="255.5" y2="45.9" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <line x1="385.61" y1="125.39" x2="403.71" y2="107.29" stroke="#faecb6" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
+    <path d="M 66.4 256 a 189.6 189.6 0 1 0 379.2 0 a 189.6 189.6 0 1 0 -379.2 0 Z M 93.6 256 a 162.4 162.4 0 1 0 324.8 0 a 162.4 162.4 0 1 0 -324.8 0 Z" fill="url(#goldV)" fill-rule="evenodd"/>
+    <circle cx="256" cy="256" r="188.96" fill="none" stroke="url(#edgeHi)" stroke-width="2.72" opacity="0.9"/>
+    <circle cx="256" cy="256" r="163.04" fill="none" stroke="url(#edgeLo)" stroke-width="2.72" opacity="0.8"/>
+    <circle cx="256" cy="256" r="183.2" fill="none" stroke="#ffffff" stroke-width="1.12" opacity="0.05"/>
+    <circle cx="256" cy="256" r="176" fill="none" stroke="#ffffff" stroke-width="1.12" opacity="0.04"/>
+    <circle cx="256" cy="256" r="168.8" fill="none" stroke="#ffffff" stroke-width="1.12" opacity="0.06"/>
+    <circle cx="256" cy="256" r="179.6" fill="none" stroke="#2e2108" stroke-width="0.96" opacity="0.07"/>
+    <circle cx="256" cy="256" r="172.4" fill="none" stroke="#2e2108" stroke-width="0.96" opacity="0.06"/>
+    <path d="M 125.21 138.23 A 176 176 0 0 1 386.79 138.23" fill="none" stroke="#fff2c0" stroke-width="6" stroke-linecap="round" opacity="0.38" filter="url(#soft3)"/>
+    <path d="M 386.79 373.77 A 176 176 0 0 1 125.21 373.77" fill="none" stroke="#ffedb0" stroke-width="7.2" stroke-linecap="round" opacity="0.16" filter="url(#soft3)"/>
+    <path d="M 199.19 223.2 A 65.6 65.6 0 0 1 312.81 223.2" fill="none" stroke="#fff2c0" stroke-width="4" stroke-linecap="round" opacity="0.3" filter="url(#soft2)"/>
+    <path d="M 312.81 288.8 A 65.6 65.6 0 0 1 199.19 288.8" fill="none" stroke="#ffedb0" stroke-width="3.6" stroke-linecap="round" opacity="0.15" filter="url(#soft2)"/>
+    <g filter="url(#hubShadow)">
+    <circle cx="256" cy="256" r="65.6" fill="url(#hubFace)" />
+    <circle cx="256" cy="256" r="65.6" fill="none" stroke="url(#goldV)" stroke-width="17.6" />
+    <circle cx="256" cy="256" r="73.76" fill="none" stroke="url(#edgeHi)" stroke-width="2.08" opacity="0.7"/>
+    <circle cx="256" cy="256" r="57.6" fill="none" stroke="url(#edgeLo)" stroke-width="2.24" opacity="0.55"/>
+    <circle cx="256" cy="256" r="51.2" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.05"/>
+    <circle cx="256" cy="256" r="41.6" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.04"/>
+    <circle cx="256" cy="256" r="32" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.05"/>
+    <circle cx="256" cy="256" r="23.2" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.04"/>
+    <circle cx="290.64" cy="276" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="256" cy="296" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="221.36" cy="276" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="221.36" cy="236" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="256" cy="216" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="290.64" cy="236" r="10.56" fill="none" stroke="#463311" stroke-width="2.4" opacity="0.4"/>
+    <circle cx="290.64" cy="276" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="288.24" cy="273.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="256" cy="296" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="253.6" cy="293.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="221.36" cy="276" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="218.96" cy="273.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="221.36" cy="236" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="218.96" cy="233.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="256" cy="216" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="253.6" cy="213.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="290.64" cy="236" r="9.2" fill="url(#boltDome)"/>
+    <circle cx="288.24" cy="233.6" r="2.4" fill="#fff7dc" opacity="0.6"/>
+    <circle cx="256" cy="256" r="20.8" fill="url(#axleFace)" />
+    <circle cx="256" cy="256" r="20.8" fill="none" stroke="#4a3512" stroke-width="1.76" opacity="0.45"/>
+    <circle cx="250.4" cy="249.6" r="4.4" fill="#fff8de" opacity="0.5"/>
+    <circle cx="256" cy="256" r="15.2" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.14"/>
+    </g>
+    <path d="M 66.4 256 a 189.6 189.6 0 1 0 379.2 0 a 189.6 189.6 0 1 0 -379.2 0 Z M 93.6 256 a 162.4 162.4 0 1 0 324.8 0 a 162.4 162.4 0 1 0 -324.8 0 Z" fill="url(#sweep)" fill-rule="evenodd"/>
+    <line x1="312" y1="256" x2="432" y2="256" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="434.4" y1="256" x2="473.6" y2="256" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="295.6" y1="295.6" x2="380.45" y2="380.45" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="382.15" y1="382.15" x2="409.87" y2="409.87" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="256" y1="312" x2="256" y2="432" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="256" y1="434.4" x2="256" y2="473.6" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="216.4" y1="295.6" x2="131.55" y2="380.45" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="129.85" y1="382.15" x2="102.13" y2="409.87" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="200" y1="256" x2="80" y2="256" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="77.6" y1="256" x2="38.4" y2="256" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="216.4" y1="216.4" x2="131.55" y2="131.55" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="129.85" y1="129.85" x2="102.13" y2="102.13" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="256" y1="200" x2="256" y2="80" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="256" y1="77.6" x2="256" y2="38.4" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <line x1="295.6" y1="216.4" x2="380.45" y2="131.55" stroke="url(#sweep)" stroke-width="19.2" />
+    <line x1="382.15" y1="129.85" x2="409.87" y2="102.13" stroke="url(#sweep)" stroke-width="27.2" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="74.4" fill="url(#sweep)" />
+  </g>
+</svg>

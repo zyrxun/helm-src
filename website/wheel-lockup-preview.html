@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Helm wheel — lock screen preview</title>
+<style>
+  body { margin:0; background:#0b0c0d; color:#F7F4EF; font-family:-apple-system,'Helvetica Neue',sans-serif; }
+  .wrap { padding:48px 56px; }
+  h1 { font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:26px; margin:0 0 6px; }
+  .tag { color:#8a8578; }
+  .row { display:flex; align-items:flex-end; gap:56px; margin-top:36px; }
+  .cell { text-align:center; }
+  .cell img, .cell svg { display:block; margin:0 auto; }
+  .label { margin-top:14px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#9a938a; }
+  .rule { border-top:1px solid #23211d; margin:44px 0 8px; }
+  h2 { font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF6A; font-weight:600; margin:0 0 4px; }
+</style></head><body>
+<div class="wrap">
+  <h1>Take the wheel.</h1>
+  <div class="label">Hero wheel — lock screen render check</div>
+
+  <h2 style="margin-top:40px">Metallic export (wheel-metallic.png)</h2>
+  <div class="row">
+    <div class="cell"><img src="wheel-metallic.png" width="300" height="300"><div class="label">300 px</div></div>
+    <div class="cell"><img src="wheel-metallic.png" width="150" height="150"><div class="label">150 px</div></div>
+  </div>
+
+  <div class="rule"></div>
+  <h2>Current flat SVG — reference (wheel.jsx, idle)</h2>
+  <div class="row">
+    <div class="cell"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 64 64" style="display:block"><circle cx="32" cy="32" r="18.4" fill="none" stroke="#D4AF6A" stroke-width="1.4"/><line x1="39.000" y1="32.000" x2="54.000" y2="32.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="54.300" y1="32.000" x2="59.200" y2="32.000" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="36.950" y1="36.950" x2="47.556" y2="47.556" stroke="#D4AF6A" stroke-width="2.4"/><line x1="47.768" y1="47.768" x2="51.233" y2="51.233" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="32.000" y1="39.000" x2="32.000" y2="54.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="32.000" y1="54.300" x2="32.000" y2="59.200" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="27.050" y1="36.950" x2="16.444" y2="47.556" stroke="#D4AF6A" stroke-width="2.4"/><line x1="16.232" y1="47.768" x2="12.767" y2="51.233" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="25.000" y1="32.000" x2="10.000" y2="32.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="9.700" y1="32.000" x2="4.800" y2="32.000" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="27.050" y1="27.050" x2="16.444" y2="16.444" stroke="#D4AF6A" stroke-width="2.4"/><line x1="16.232" y1="16.232" x2="12.767" y2="12.767" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="32.000" y1="25.000" x2="32.000" y2="10.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="32.000" y1="9.700" x2="32.000" y2="4.800" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="36.950" y1="27.050" x2="47.556" y2="16.444" stroke="#D4AF6A" stroke-width="2.4"/><line x1="47.768" y1="16.232" x2="51.233" y2="12.767" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D4AF6A" stroke-width="3.4"/><circle cx="32" cy="32" r="8.2" fill="#0b0c0d" stroke="#D4AF6A" stroke-width="2.2"/><circle cx="36.330" cy="34.500" r="1.15" fill="#D4AF6A"/><circle cx="32.000" cy="37.000" r="1.15" fill="#D4AF6A"/><circle cx="27.670" cy="34.500" r="1.15" fill="#D4AF6A"/><circle cx="27.670" cy="29.500" r="1.15" fill="#D4AF6A"/><circle cx="32.000" cy="27.000" r="1.15" fill="#D4AF6A"/><circle cx="36.330" cy="29.500" r="1.15" fill="#D4AF6A"/><circle cx="32" cy="32" r="2.6" fill="#D4AF6A"/></svg><div class="label">300 px</div></div>
+    <div class="cell"><svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 64 64" style="display:block"><circle cx="32" cy="32" r="18.4" fill="none" stroke="#D4AF6A" stroke-width="1.4"/><line x1="39.000" y1="32.000" x2="54.000" y2="32.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="54.300" y1="32.000" x2="59.200" y2="32.000" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="36.950" y1="36.950" x2="47.556" y2="47.556" stroke="#D4AF6A" stroke-width="2.4"/><line x1="47.768" y1="47.768" x2="51.233" y2="51.233" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="32.000" y1="39.000" x2="32.000" y2="54.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="32.000" y1="54.300" x2="32.000" y2="59.200" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="27.050" y1="36.950" x2="16.444" y2="47.556" stroke="#D4AF6A" stroke-width="2.4"/><line x1="16.232" y1="47.768" x2="12.767" y2="51.233" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="25.000" y1="32.000" x2="10.000" y2="32.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="9.700" y1="32.000" x2="4.800" y2="32.000" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="27.050" y1="27.050" x2="16.444" y2="16.444" stroke="#D4AF6A" stroke-width="2.4"/><line x1="16.232" y1="16.232" x2="12.767" y2="12.767" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="32.000" y1="25.000" x2="32.000" y2="10.000" stroke="#D4AF6A" stroke-width="2.4"/><line x1="32.000" y1="9.700" x2="32.000" y2="4.800" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><line x1="36.950" y1="27.050" x2="47.556" y2="16.444" stroke="#D4AF6A" stroke-width="2.4"/><line x1="47.768" y1="16.232" x2="51.233" y2="12.767" stroke="#D4AF6A" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D4AF6A" stroke-width="3.4"/><circle cx="32" cy="32" r="8.2" fill="#0b0c0d" stroke="#D4AF6A" stroke-width="2.2"/><circle cx="36.330" cy="34.500" r="1.15" fill="#D4AF6A"/><circle cx="32.000" cy="37.000" r="1.15" fill="#D4AF6A"/><circle cx="27.670" cy="34.500" r="1.15" fill="#D4AF6A"/><circle cx="27.670" cy="29.500" r="1.15" fill="#D4AF6A"/><circle cx="32.000" cy="27.000" r="1.15" fill="#D4AF6A"/><circle cx="36.330" cy="29.500" r="1.15" fill="#D4AF6A"/><circle cx="32" cy="32" r="2.6" fill="#D4AF6A"/></svg><div class="label">150 px</div></div>
+  </div>
+</div>
+</body></html>
