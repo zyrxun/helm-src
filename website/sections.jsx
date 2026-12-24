@@ -152,6 +152,8 @@ function Hero({ headline, sub, demoStage }) {
 function LockGate() {
   const [stage, setStage] = useState("lock");
   const [gone, setGone] = useState(false);
+  const wheelRef = useRef(null);
+  const iconRef = useRef(null);
   const timers = useRef([]);
   const after = (ms, fn) => timers.current.push(setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -159,11 +161,26 @@ function LockGate() {
   const open = () => {
     if (stage !== "lock") return;
     window.dispatchEvent(new CustomEvent("helm:f-pressed"));
-    setStage("mac");
+    setStage("flight");
+    after(750, () => setStage("mac"));
     after(2300, () => setStage("windows"));
     after(3400, () => setStage("open"));
     after(4150, () => setGone(true));
   };
+  // When the mac scene mounts, fly the wheel from screen centre to its icon slot.
+  useEffect(() => {
+    if (stage !== "flight") return;
+    const raf = requestAnimationFrame(() => {
+      const from = wheelRef.current && wheelRef.current.getBoundingClientRect();
+      const to = iconRef.current && iconRef.current.getBoundingClientRect();
+      if (from && to) {
+        const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+        const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+        wheelRef.current.style.transform = `translate(${dx}px, ${dy}px) scale(${(to.width / from.width).toFixed(4)})`;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [stage]);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "f" || e.key === "F") open();
@@ -176,75 +193,77 @@ function LockGate() {
     return () => document.body.classList.remove("is-locked");
   }, [gone]);
   if (gone) return null;
-  const sceneUp = stage === "mac" || stage === "windows" || stage === "open";
+  const sceneUp = stage !== "lock";
   return (
     <div className={`lock-gate ${stage === "open" ? "is-open" : ""}`}>
-      {stage === "lock" && (
-        <div className="lock-gate-inner">
-          <div className="lock-wheel-wrap">
+      {sceneUp && (
+      <div className={`mac-scene ${sceneUp ? "is-up" : ""}`}>
+        <div className="mac-menubar">
+          <span className="mac-app">Helm</span>
+          <span>File</span>
+          <span>Edit</span>
+          <span>View</span>
+          <span>Window</span>
+          <span>Help</span>
+        </div>
+        <div className="mac-desktop">
+          <div className={`w-icon ${stage !== "flight" && stage !== "lock" ? "is-lit" : ""}`}>
+            <div className="w-icon-glyph" ref={iconRef}>
+              <HelmWheel size={44} />
+            </div>
+            <span>Open workspace</span>
+          </div>
+          <div className="w-cursor">
+            <Glyph name="cursor" size={18} />
+            <span className="w-click-ring" />
+          </div>
+          <div className={`glass-win w1 ${stage !== "flight" && stage !== "lock" && stage !== "mac" ? "is-open" : ""}`}>
+            <div className="glass-title">
+              <span className="tl r" /><span className="tl y" /><span className="tl g" />
+              <span className="glass-name">Helm</span>
+            </div>
+            <div className="glass-body">
+              <h3 className="glass-head">Take the wheel.</h3>
+              <p className="glass-copy">One click. Your entire stack is running.</p>
+              <a className="glass-btn" href="/download?src=gate">Download for macOS</a>
+            </div>
+          </div>
+          <div className={`glass-win w2 ${stage === "windows" || stage === "open" ? "is-open" : ""}`}>
+            <div className="glass-title">
+              <span className="tl r" /><span className="tl y" /><span className="tl g" />
+              <span className="glass-name">Workflows</span>
+            </div>
+            <div className="glass-body">
+              <p className="glass-row"><strong>Mornings</strong> Mail, Calendar, Notion, Slack</p>
+              <p className="glass-row"><strong>Deep work</strong> VS Code, Linear, Spotify</p>
+              <p className="glass-row"><strong>On-call</strong> Datadog, PagerDuty, Terminal, Zoom</p>
+            </div>
+          </div>
+          <div className={`glass-win w3 ${stage === "windows" || stage === "open" ? "is-open" : ""}`}>
+            <div className="glass-title">
+              <span className="tl r" /><span className="tl y" /><span className="tl g" />
+              <span className="glass-name">Features</span>
+            </div>
+            <div className="glass-body">
+              <p className="glass-row">Menu bar native</p>
+              <p className="glass-row">JXA automation</p>
+              <p className="glass-row">Local config</p>
+              <p className="glass-row">Everything is editable</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      )}
+      {stage === "lock" || stage === "flight" ? (
+        <div className={`lock-front ${stage === "flight" ? "is-flying" : ""}`}>
+          <div className="lock-wheel-fly" ref={wheelRef}>
             <HelmWheel size={300} spin="slow" />
           </div>
           <button className="press-f" onClick={open}>
             Press F
           </button>
         </div>
-      )}
-      {sceneUp && (
-        <div className="mac-scene">
-          <div className="mac-menubar">
-            <span className="mac-app">Helm</span>
-            <span>File</span>
-            <span>Edit</span>
-            <span>View</span>
-            <span>Window</span>
-            <span>Help</span>
-          </div>
-          <div className="mac-desktop">
-            <div className={`w-icon ${stage !== "mac" ? "is-lit" : ""}`}>
-              <HelmWheel size={44} />
-              <span>Open workspace</span>
-            </div>
-            <div className="w-cursor">
-              <Glyph name="cursor" size={18} />
-              <span className="w-click-ring" />
-            </div>
-            <div className={`glass-win w1 ${stage !== "mac" ? "is-open" : ""}`}>
-              <div className="glass-title">
-                <span className="tl r" /><span className="tl y" /><span className="tl g" />
-                <span className="glass-name">Helm</span>
-              </div>
-              <div className="glass-body">
-                <h3 className="glass-head">Take the wheel.</h3>
-                <p className="glass-copy">One click. Your entire stack is running.</p>
-                <a className="glass-btn" href="/download?src=gate">Download for macOS</a>
-              </div>
-            </div>
-            <div className={`glass-win w2 ${stage === "windows" ? "is-open" : ""}`}>
-              <div className="glass-title">
-                <span className="tl r" /><span className="tl y" /><span className="tl g" />
-                <span className="glass-name">Workflows</span>
-              </div>
-              <div className="glass-body">
-                <p className="glass-row"><strong>Mornings</strong> Mail, Calendar, Notion, Slack</p>
-                <p className="glass-row"><strong>Deep work</strong> VS Code, Linear, Spotify</p>
-                <p className="glass-row"><strong>On-call</strong> Datadog, PagerDuty, Terminal, Zoom</p>
-              </div>
-            </div>
-            <div className={`glass-win w3 ${stage === "windows" ? "is-open" : ""}`}>
-              <div className="glass-title">
-                <span className="tl r" /><span className="tl y" /><span className="tl g" />
-                <span className="glass-name">Features</span>
-              </div>
-              <div className="glass-body">
-                <p className="glass-row">Menu bar native</p>
-                <p className="glass-row">JXA automation</p>
-                <p className="glass-row">Local config</p>
-                <p className="glass-row">Everything is editable</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      ) : null}
     </div>);
 
 }
