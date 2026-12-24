@@ -80,6 +80,7 @@
   --gate-glass: rgba(255, 255, 255, 0.08);
   --gate-glass-border: rgba(255, 255, 255, 0.18);
   --gate-glass-hair: rgba(255, 255, 255, 0.12);
+  --helm-glow: rgba(212, 175, 106, 0.35);
 
   /* ---------- Type ---------- */
   --font-display: 'Playfair Display', 'Georgia', serif;
