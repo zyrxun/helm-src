@@ -648,7 +648,7 @@ body.is-locked { overflow: hidden; }
   gap: 48px;
 }
 @media (min-width: 600px) {
-  .lock-front { flex-direction: row; gap: 72px; }
+  .lock-front { flex-direction: row; justify-content: space-between; gap: 0; padding: 0 10vw; }
 }
 .lock-front.is-flying { pointer-events: none; }
 .lock-wheel-fly {
